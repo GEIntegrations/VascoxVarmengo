@@ -1,0 +1,527 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --red: #e10600;
+    --black: #111;
+    --white: #f5f5f5;
+    --muted: #bdbdbd;
+}
+
+body {
+    background: #101010;
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.65;
+}
+.menu-btn{
+    display: none;
+}
+
+.topo {
+    text-align: center;
+    padding: 45px 20px 34px;
+    background: radial-gradient(circle at center, #3a1111, #090909 75%);
+    border-bottom: 3px solid var(--red);
+}
+
+.marca {
+    color: #aaa;
+    letter-spacing: 4px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.topo h1 {
+    font-size: clamp(2rem, 6vw, 4.3rem);
+    letter-spacing: -2px;
+    margin: 8px 0;
+    font-weight: 900;
+}
+
+.topo h1 span,
+.hero h2 span,
+.intro h2 span {
+    color: var(--red);
+}
+
+.sub {
+    color: #ccc;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+    background: #050505;
+    border-bottom: 1px solid #333;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.ativo {
+    background: var(--red);
+}
+
+main {
+    max-width: 1100px;
+    width: 92%;
+    margin: 210px auto;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 25px;
+    padding: 36px;
+    background: linear-gradient(135deg, #1c1c1c, #292929);
+    border: 1px solid #393939;
+    border-radius: 12px;
+}
+
+.tag {
+    color: var(--red);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h2,
+.intro h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin: 10px 0 16px;
+}
+
+.hero-texto p:not(.tag) {
+    color: #ddd;
+}
+
+.botao {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: var(--red);
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.botao:hover {
+    background: #a90000;
+    transform: translateY(-2px);
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    background: #e00000;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #b90000;
+    transform: translateY(-2px);
+}
+
+.placar-ficticio {
+    background: #090909;
+    border: 1px solid #444;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    gap: 15px;
+    text-align: center;
+}
+
+.time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.escudo {
+    width: 95px;
+    height: 105px;
+    display: grid;
+    place-items: center;
+    font-size: 2.4rem;
+    font-weight: 900;
+    border: 3px solid white;
+    clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
+}
+
+.rubro {
+    background: repeating-linear-gradient(0deg, #080808 0 20px, #e10600 20px 40px);
+}
+
+.cruz {
+    background: #222;
+    color: white;
+    position: relative;
+}
+
+.cruz::after {
+    content: "✚";
+    position: absolute;
+    color: #e10600;
+    font-size: 1.2rem;
+    top: 15px;
+}
+
+.xis {
+    font-size: 3rem;
+    color: var(--red);
+    font-weight: 900;
+}
+
+.slogan {
+    width: 100%;
+    color: #aaa;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card,
+.provocacao {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.numero {
+    color: var(--red);
+    font-weight: 800;
+    font-size: .8rem;
+    letter-spacing: 2px;
+}
+
+.card h3,
+.provocacao h3 {
+    margin: 8px 0 12px;
+    font-size: 1.4rem;
+}
+
+.card p,
+.provocacao p {
+    color: #ccc;
+}
+
+.card a {
+    display: inline-block;
+    color: white;
+    margin-top: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card a:hover,
+.voltar:hover {
+    color: var(--red);
+}
+
+.faixa {
+    margin: 25px 0;
+    background: #300808;
+    border: 1px solid #761111;
+    border-radius: 8px;
+    text-align: center;
+    padding: 24px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.conteudo {
+    max-width: 850px;
+}
+
+.voltar {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.intro {
+    padding: 25px 0 30px;
+}
+
+.intro p:not(.tag) {
+    color: #ccc;
+    max-width: 750px;
+}
+
+.provocacao {
+    margin-bottom: 18px;
+}
+
+footer {
+    border-top: 1px solid #333;
+    text-align: center;
+    color: #999;
+    padding: 25px 15px;
+    font-size: .9rem;
+}
+
+@media (max-width: 600px) {
+    .hero {
+    margin-top:20;
+}
+
+    .menu-btn{
+    display: block;
+}
+    .menu-links {
+    display: none; /* Esconde os links */
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #333;
+    padding: 20px;
+    text-align: center;
+    }
+    .menu-links.ativo {
+    display: flex;
+    }
+    .conteudo .bloco {
+        flex-direction: column;
+    }
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .topo h1 {
+        letter-spacing: -1px;
+    }
+}
+
+/* ===== Páginas de história (mesma base do index.html) ===== */
+.conteudo p {
+    color: #ccc;
+    margin: 14px 0;
+    text-align: justify;
+}
+
+.conteudo .vermelho {
+    color: var(--red);
+    text-align: center;
+    margin: 45px 0 14px;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    line-height: 1.25;
+}
+
+.conteudo .bloco {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 25px 0;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #333;
+}
+
+.conteudo .metade-esquerda,
+.conteudo .metade-direita {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.conteudo .metade-direita h3 {
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.conteudo .metade-direita p {
+    margin: 0;
+}
+
+.conteudo .metade-esquerda img {
+    max-width: 75%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.conteudo .imagem-pequena {
+    display: block;
+    margin: 20px auto;
+    max-width: 220px;
+    height: auto;
+    border-radius: 6px;
+}
+
+.conteudo .legenda {
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+    color: #999;
+}
+
+.conteudo .botao {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+}
+
+@media (max-width: 600px) {
+    .menu-btn{
+    display: block;
+    }
+    .menu-links {
+    display: none; /* Esconde os links */
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #333;
+    padding: 20px;
+    text-align: center;
+    }
+    .menu-links.ativo {
+    display: flex;
+    }
+    .conteudo .bloco {
+        flex-direction: column;
+    }
+}
+
+/* ===== Página História do Flamengo ===== */
+.conteudo .introducao {
+    background: linear-gradient(120deg, #202020, #111);
+    padding: 35px;
+    border-left: 5px solid var(--red);
+    border-radius: 8px;
+    margin: 25px 0 30px;
+}
+
+.conteudo .introducao h2 {
+    color: #ff3333;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    margin-bottom: 15px;
+}
+
+.conteudo .introducao p {
+    font-size: 17px;
+    margin: 0 0 12px;
+    color: #ddd;
+}
+
+.conteudo .secao {
+    background: #1d1d1d;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    border-bottom: 2px solid #b90000;
+}
+
+.conteudo .secao h2 {
+    color: #ff3333;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.conteudo .secao h3 {
+    color: #fff;
+    margin: 18px 0 8px;
+}
+
+.conteudo .secao p {
+    margin: 0 0 15px;
+    color: #ddd;
+    text-align: left;
+}
+
+.conteudo .secao ul {
+    margin-left: 25px;
+    color: #ddd;
+}
+
+.conteudo .secao li {
+    margin-bottom: 8px;
+}
+
+.conteudo .linha-tempo {
+    border-left: 3px solid var(--red);
+    padding-left: 25px;
+    margin: 20px 0;
+}
+
+.conteudo .evento {
+    background: #292929;
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+}
+
+.conteudo .evento h3 {
+    color: #ff3333;
+    margin-bottom: 5px;
+}
+
+.conteudo .ano {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.conteudo .frase {
+    background: #a90000;
+    text-align: center;
+    padding: 30px;
+    margin: 30px 0;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.conteudo .referencias a {
+    color: #ff5555;
+    text-decoration: none;
+}
+
+.conteudo .referencias a:hover {
+    text-decoration: underline;
+}

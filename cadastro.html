@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resenha do Clássico</title>
+
+<style>
+.menu-btn{
+    display: none;
+}
+.formulario {
+    background: #1c1c1c;
+    border: 1px solid #383838;
+    border-left: 5px solid #e00000;
+    border-radius: 10px;
+    padding: 35px;
+    margin-top: 25px;
+}
+
+.formulario h2 {
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #aaa;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.campo {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    background: #101010;
+    border: 1px solid #444;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #e00000;
+}
+
+select option {
+    background: #222;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    background: #e00000;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #b90000;
+    transform: translateY(-2px);
+}
+
+/* RESULTADO */
+
+.resultado {
+    display: none;
+    margin-top: 25px;
+    padding: 30px;
+    background: #250707;
+    border: 1px solid #650000;
+    border-radius: 10px;
+    text-align: center;
+    animation: aparecer 0.5s ease;
+}
+
+.resultado h2 {
+    color: #ff2525;
+    margin-bottom: 15px;
+}
+
+.resultado p {
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.dados {
+    margin-top: 20px;
+    color: #bbb;
+    font-size: 14px;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+@media(max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+    .menu-btn {
+    display: block; /* Faz o ícone aparecer */
+  }
+  .menu-links {
+    display: none; /* Esconde os links */
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #333;
+    padding: 20px;
+    text-align: center;
+  }
+   .menu-links.ativo {
+    display: flex;
+  }
+  .topo{
+    margin-top: 40px;
+  }
+  .formulario{
+    margin-top: 150px;
+  }
+    .topo, .formulario {
+        padding: 23px;
+    }
+}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="topo">
+    <p class="marca">RESENHA RUBRO-NEGRA</p>
+    <h1>FLAMENGO <span>×</span> VASCO</h1>
+    <p class="sub">A rivalidade também vive na resenha.</p>
+  
+    <button class="menu-btn" onclick="abrirMenu()">☰</button>
+  <nav class="menu-links" id="menuLinks">
+    <a href="index.html">Início</a>
+    <a href="historia.html">História do Flamengo</a>
+    <a href="zoeira.html">Zoando o Vasco</a>
+    <a href="vasco_inicial.html">História do Vasco</a>
+    <a href="varmengo.html">Dossiê Varmengo</a>
+    <a class="ativo"  href="cadastro.html">Cadastro</a>
+
+
+  </nav>
+  </header>
+
+    <section class="formulario">
+
+        <h2>Faça seu cadastro</h2>
+
+        <p class="subtitulo">
+            Queremos saber quem você é e de qual lado
+            está nessa rivalidade!
+        </p>
+
+        <form id="formCadastro">
+
+            <div class="campo">
+                <label for="nome">Seu nome</label>
+                <input type="text" id="nome" placeholder="Digite seu nome" required>
+            </div>
+
+            <div class="campo">
+                <label for="telefone">Telefone</label>
+                <input type="tel" id="telefone" placeholder="(61) 99999-9999" maxlength="15" required>
+            </div>
+
+            <div class="campo">
+                <label for="time">Qual é o seu time?</label>
+
+                <select id="time" required>
+                    <option value="">Selecione seu time</option>
+                    <option value="Flamengo">Flamengo</option>
+                    <option value="Vasco">Vasco</option>
+                </select>
+            </div>
+
+            <button type="submit" class="botão">
+                FINALIZAR CADASTRO →
+            </button>
+
+        </form>
+
+        <div class="resultado" id="resultado">
+
+            <h2 id="mensagem"></h2>
+
+            <p id="frase"></p>
+
+            <div class="dados" id="dados"></div>
+
+        </div>
+
+    </section>
+
+    <footer class="rodape">
+        “Hoje tem resenha. Amanhã também,
+        se o resultado ajudar!”
+    </footer>
+
+</div>
+
+<script>
+
+// Máscara de telefone
+document.getElementById("telefone")
+.addEventListener("input", function(e) {
+
+    let numero = e.target.value.replace(/\D/g, "");
+
+    numero = numero.substring(0, 11);
+
+    if (numero.length > 2) {
+        numero = numero.replace(
+            /^(\d{2})(\d)/,
+            "($1) $2"
+        );
+    }
+
+    if (numero.length > 10) {
+        numero = numero.replace(
+            /(\d{5})(\d{4})$/,
+            "$1-$2"
+        );
+    } else if (numero.length > 9) {
+        numero = numero.replace(
+            /(\d{4})(\d{4})$/,
+            "$1-$2"
+        );
+    }
+
+    e.target.value = numero;
+
+});
+
+// Cadastro
+document.getElementById("formCadastro")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const telefone = document.getElementById("telefone").value;
+    const time = document.getElementById("time").value;
+
+    if (nome === "" || telefone === "" || time === "") {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    const cadastro = {
+        nome: nome,
+        telefone: telefone,
+        time: time
+    };
+
+    // Recupera os cadastros anteriores
+    let cadastros = JSON.parse(
+        localStorage.getItem("cadastros") || "[]"
+    );
+
+    // Adiciona o novo cadastro
+    cadastros.push(cadastro);
+
+    // Salva no navegador
+    localStorage.setItem(
+        "cadastros",
+        JSON.stringify(cadastros)
+    );
+
+    // Exibe o resultado
+    const resultado = document.getElementById("resultado");
+    const mensagem = document.getElementById("mensagem");
+    const frase = document.getElementById("frase");
+
+    if (time === "Flamengo") {
+
+        mensagem.textContent = "FLAMENGO!";
+
+        frase.textContent =
+            "Flamengo sombra do Vasco! 😂";
+
+    } else if (time === "Vasco") {
+
+        mensagem.textContent = "VASCO!";
+
+        frase.textContent =
+            "Vasco maior do mundo! 💢";
+
+    }
+
+    document.getElementById("dados").textContent =
+        "Cadastro realizado para: " + nome;
+
+    resultado.style.display = "block";
+
+    resultado.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    // Limpa o formulário
+    document.getElementById("formCadastro").reset();
+
+});
+
+  function abrirMenu() {
+    const menu = document.getElementById('menuLinks');
+    menu.classList.toggle('ativo');
+  }
+
+</script>
+
+</body>
+</html>

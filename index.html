@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flamengo x Vasco | Resenha Rubro-Negra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="marca">RESENHA RUBRO-NEGRA</p>
+    <h1>FLAMENGO <span>×</span> VASCO</h1>
+    <p class="sub">A rivalidade também vive na resenha.</p>
+  
+    <button class="menu-btn" onclick="abrirMenu()">☰</button>
+  <nav class="menu-links" id="menuLinks">
+    <a href="index.html" class="ativo"  >Início</a>
+    <a href="historia.html">História do Flamengo</a>
+    <a href="zoeira.html">Zoando o Vasco</a>
+    <a href="vasco_inicial.html">História do Vasco</a>
+    <a href="varmengo.html">Dossiê Varmengo</a>
+    <a href="cadastro.html">Cadastro</a>
+  </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-texto">
+        <p class="tag">EDIÇÃO RUBRO-NEGRA</p>
+        <h2>Bem-vindo à<br><span>resenha do clássico!</span></h2>
+        <p>Um espaço feito para brincar com a rivalidade entre Flamengo e Vasco, usando humor de torcedor, provocações futebolísticas e aquela resenha que começa antes do jogo e pode continuar até segunda-feira.</p>
+        <a class="botao" href="zoeira.html">Começar a zoeira →</a>
+      </div>
+      <div class="placar-ficticio" aria-label="Representação gráfica da rivalidade">
+        <div class="time"><div class="escudo rubro">F</div><strong>FLAMENGO</strong></div>
+        <div class="xis">×</div>
+        <div class="time"><div class="escudo cruz">V</div><strong>VASCO</strong></div>
+        <p class="slogan">A rivalidade é grande.<br>A resenha é maior.</p>
+      </div>
+    </section>
+    <section class="cards">
+      <article class="card">
+        <span class="numero">01</span>
+        <h3>O rival na mira da resenha</h3>
+        <p>Uma coleção de brincadeiras sobre os altos e baixos, as expectativas e os debates que acompanham o torcedor vascaíno.</p>
+        <a href="zoeira.html">Ler provocações →</a>
+      </article>
+      <article class="card">
+        <span class="numero">02</span>
+        <h3>Rivalidade com bom humor</h3>
+        <p>Futebol é paixão, discussão e meme. A ideia é brincar com o rival sem transformar a zoeira em desrespeito pessoal.</p>
+        <a href="zoeira.html">Entrar na resenha →</a>
+      </article>
+    </section>
+    <section class="faixa"><p>“Hoje tem resenha. Amanhã também, se o resultado ajudar!”</p></section>
+  </main>
+  <footer><p>Projeto escolar • Flamengo × Vasco • Rivalidade com humor</p></footer>
+   <script>
+      function abrirMenu() {
+      const menu = document.getElementById('menuLinks');
+      menu.classList.toggle('ativo');
+    }
+  </script>
+</body>
+</html>
